@@ -85,3 +85,9 @@ To get the current session ID.
 | `store` | The session store instance (defaults to `MemoryStore` in RAM). |
 
 > **Note**: `MemoryStore` is not designed for production as it will leak memory and won't work across multiple servers. Use stores like `connect-mongo` or `connect-redis` for production.
+
+---
+
+## 6. Behavior Note
+
+If `saveUninitialized` is set to `false` (as recommended), the session cookie will **not** be sent to the client (browser) unless the `req.session` object is actually modified (e.g., by adding data to it). This helps in saving storage and complying with cookie consent regulations.
